@@ -1,0 +1,18 @@
+{
+  "name": "ORBIT — Money & Shopping Assistant",
+  "short_name": "ORBIT",
+  "description": "Know what you can afford. Discover what is worth buying.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#080E1D",
+  "theme_color": "#080E1D",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
