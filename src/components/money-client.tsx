@@ -8,6 +8,7 @@ import {
   Check,
   ChevronDown,
   CircleAlert,
+  FileSpreadsheet,
   ListPlus,
   PiggyBank,
   Plus,
@@ -49,14 +50,16 @@ import { calculateFinancials } from "@/lib/engine/finance";
 import { getAllocationForUser, weightsFromAmounts } from "@/lib/engine/budgets";
 import type { BudgetAllocationView, FinancialProfile, WeightMap } from "@/lib/engine/types";
 import type { TransactionRecord } from "@/lib/server/plan";
+import { StatementImporter } from "@/components/statement-importer";
 import { cn, formatDateShort, formatINR, monthLabel, toDateKey } from "@/lib/format";
 
-type Tab = "plan" | "budgets" | "spend";
+type Tab = "plan" | "budgets" | "spend" | "statement";
 
 const TABS: { value: Tab; label: string; icon: typeof Wallet }[] = [
   { value: "plan", label: "Plan & income", icon: SlidersHorizontal },
   { value: "budgets", label: "Category budgets", icon: Wallet },
   { value: "spend", label: "Log spending", icon: ListPlus },
+  { value: "statement", label: "Statement & cash", icon: FileSpreadsheet },
 ];
 
 const SECTION_ICONS: Record<string, typeof Wallet> = {};
@@ -634,7 +637,15 @@ export function MoneyClient({
                           <span>·</span>
                           <span>{categoryLabel(txn.category)}</span>
                           <span>·</span>
-                          <span className="capitalize">{txn.source === "purchase" ? "shopping purchase" : txn.bucket}</span>
+                          <span className="capitalize">
+                            {txn.source === "purchase"
+                              ? "shopping purchase"
+                              : txn.source === "statement_import"
+                                ? "bank statement"
+                                : txn.source === "cash_estimate"
+                                  ? "cash estimate"
+                                  : txn.bucket}
+                          </span>
                         </p>
                       </div>
                       <span className="num shrink-0 text-sm font-semibold text-ink">{formatINR(txn.amount)}</span>
@@ -662,6 +673,9 @@ export function MoneyClient({
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
               <p className="text-xs text-muted">Want to plan rather than log? Turn a wishlist item into a savings goal.</p>
               <div className="flex gap-2">
+                <button type="button" onClick={() => setTab("statement")} className={buttonClasses("ghost", "sm")}>
+                  Upload statement <ArrowRight className="size-3.5" />
+                </button>
                 <button type="button" onClick={() => setTab("budgets")} className={buttonClasses("ghost", "sm")}>
                   Adjust budgets <ArrowRight className="size-3.5" />
                 </button>
@@ -673,6 +687,9 @@ export function MoneyClient({
           </Card>
         </div>
       ) : null}
+
+      {/* ── TAB: STATEMENT & CASH ─────────────────────────────────────────── */}
+      {tab === "statement" ? <StatementImporter onImported={() => setTab("spend")} /> : null}
     </div>
   );
 }

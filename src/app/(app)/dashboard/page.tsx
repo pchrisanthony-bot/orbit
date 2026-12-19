@@ -7,6 +7,7 @@ import {
   CalendarRange,
   CheckCircle2,
   CircleAlert,
+  FileSpreadsheet,
   FlaskConical,
   Lightbulb,
   PiggyBank,
@@ -119,6 +120,9 @@ export default async function DashboardPage() {
         <div className="flex flex-wrap gap-2">
           <Link href="/money" className={buttonClasses("secondary", "md")}>
             <Wallet className="size-4" /> Edit plan
+          </Link>
+          <Link href="/money?tab=statement" className={buttonClasses("secondary", "md")}>
+            <FileSpreadsheet className="size-4" /> Upload statement
           </Link>
           <Link href="/shopping" className={buttonClasses("primary", "md")}>
             <ShoppingBag className="size-4" /> Smart Shopping

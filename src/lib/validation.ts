@@ -170,6 +170,34 @@ export const transactionCreateSchema = z.object({
   occurredOn: dateKey.optional(),
 });
 
+const statementCategory = z.enum([
+  ...(BUDGET_CATEGORY_KEYS as [string, ...string[]]),
+  "rent",
+  "utilities",
+  "groceries",
+  "commute",
+  "debt",
+  "other_essential",
+  "savings",
+  "income",
+]);
+
+export const statementImportSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        category: statementCategory,
+        description: z.string().trim().min(2, "Description is required").max(90),
+        amount: money.refine((value) => value > 0, "Amount must be above zero"),
+        bucket: z.enum(["essential", "lifestyle", "savings", "income"]),
+        occurredOn: dateKey,
+        source: z.enum(["statement_import", "cash_estimate"]).default("statement_import"),
+      }),
+    )
+    .min(1, "Select at least one transaction or cash estimate line to import")
+    .max(250, "Import up to 250 entries at once"),
+});
+
 // ── Wishlist / alerts / purchases ───────────────────────────────────────────
 
 export const wishlistCreateSchema = z.object({

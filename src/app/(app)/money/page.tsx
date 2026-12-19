@@ -22,7 +22,8 @@ export default async function MoneyPage({
 
   const params = await searchParams;
   const rawTab = Array.isArray(params.tab) ? params.tab[0] : params.tab;
-  const initialTab: Tab = rawTab === "budgets" || rawTab === "spend" ? rawTab : "plan";
+  const initialTab: Tab =
+    rawTab === "budgets" || rawTab === "spend" || rawTab === "statement" ? rawTab : "plan";
   const transactions = getTransactionsForMonth(user.id, context.monthKey);
 
   return (
